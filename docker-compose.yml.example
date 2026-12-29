@@ -163,7 +163,7 @@ services:
       PARSEDMARC_GENERAL_LOG_FILE: "/var/log/parsedmarc/parsedmarc.log"
       PARSEDMARC_GENERAL_SILENT: "False"
       PARSEDMARC_GENERAL_DEBUG: "True"
-      PARSEDMARC_ELASTICSEARCH_MONTHLY_INDEXES: "true
+      PARSEDMARC_ELASTICSEARCH_MONTHLY_INDEXES: "True"
 
       # https://ipinfo.io/dashboard/downloads
       PARSEDMARC_GENERAL_IPINFO_URL: "https://ipinfo.io/data/ipinfo_lite.mmdb?_src=frontend&token=<token>"
