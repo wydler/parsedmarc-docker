@@ -1,5 +1,5 @@
 # Reference image
-FROM docker.elastic.co/elasticsearch/elasticsearch:8.19.26@sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d
+FROM docker.elastic.co/elasticsearch/elasticsearch:9.5.9@sha256:6c764ee6c0ba9b3abc25d153b726c59e221b9c0aa12acb5d0edb322d0e79b14b
 
 # Metadata
 LABEL maintainer="Daniel Wydler"
