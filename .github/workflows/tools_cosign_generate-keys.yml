@@ -132,7 +132,7 @@ jobs:
 
       - name: "Create a pull request"
         id: pullrequest
-        uses: devops-infra/action-pull-request@ab8ee19ab00ab23cb737a2430ea03be72b3516da  # v1.4.1
+        uses: devops-infra/action-pull-request@35138b6e085d182e426f4b2569b7f359bd13a84f  # v1.4.2
         with:
           github_token: "${{ steps.generate-token.outputs.token }}"
           source_branch: "${{ needs.create-branch.outputs.name }}"
