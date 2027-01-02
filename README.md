@@ -12,7 +12,7 @@ This is a port of the native [parsedmarc application](https://github.com/domaina
 * SSH/Terminal access (able to install commands/functions if non-existent)
 
 
-## Install Docker, download containers und configure parsedmarc
+## Docker installieren, fertige Images herunterladen und parsedmarc konfigurieren
 1. This script will install docker and containerd:
   ```
   curl https://raw.githubusercontent.com/wydler/parsedmarc-docker/master/misc/02-docker.io-installation.sh | bash
@@ -38,14 +38,58 @@ This is a port of the native [parsedmarc application](https://github.com/domaina
   /bin/bash /opt/containers/parsedmarc-docker/setup-epk.sh
   ```
 6. Editing `/opt/containers/parsedmarc-docker/.env` and set your parameters and data. Any change requires an restart of the containers.
-7. Editing `/opt/containers/parsedmarc-docker/docker-compose.yml` and set your parameters for the application.
-8. Starting application with `docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d`.
-9. Don't forget to test, that the application works successfully (e.g. http(s)://IP-Addresse or FQDN/).
+7. Editing `/opt/containers/parsedmarc-docker/docker-compose.yml` and set your parameters for the application if required.
+8. Download and start the prebuilt container images:
+  ```
+  docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml pull
+  docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d
+  ```
+9. Don't forget to test that the application works successfully (e.g. http(s)://IP-address or FQDN).
 
 
-## Update parsedmarc
-1. When you're ready to update the code, you can checkout the latest tag:
+## Update the application
+1. When a new release is available, update the repository:
   ```
-   ( cd /opt/containers/parsedmarc-docker/ && git fetch && git checkout $(git tag | tail -1) )
+  cd /opt/containers/parsedmarc-docker
+  git fetch
+  git checkout $(git tag | tail -1)
   ```
-2. No restart needed. The changes will take effect immediately.
+2. Verify that `DH_CONTAINER_TAG` in `/opt/containers/parsedmarc-docker/.env` selects the intended prebuilt image release.
+3. Pull and recreate the prebuilt images:
+  ```
+  docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml pull
+  docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d
+  ```
+
+
+## Upgrade Elasticsearch and Kibana
+
+Elasticsearch and Kibana must always use the same major and minor version.
+This repository currently uses Elasticsearch and Kibana `9.5.9`.
+All components are provided as prebuilt images; no local Docker build is required.
+Elasticsearch and Kibana use the image tag configured by `DH_CONTAINER_TAG` in `.env`.
+
+Before a major upgrade:
+1. Stop the stack and create a complete backup of `data/elasticsearch/`.
+2. Export all Kibana saved objects.
+3. Confirm that `_cluster/health` is green and that `_migration/deprecations` reports no blocking issues.
+4. Use the latest available 8.x release first when upgrading from an older 8.x installation.
+5. Make sure the release/tag selected by `DH_CONTAINER_TAG` contains Elasticsearch and Kibana `9.5.9`.
+
+Then pull and start Elasticsearch before Kibana:
+
+```bash
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml down
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml pull elasticsearch kibana
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d elasticsearch
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml logs -f elasticsearch
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d kibana
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d setup parsedmarc
+```
+
+Afterward, verify the cluster health, Kibana dashboards, new parsedmarc indices and the parsedmarc logs:
+
+```bash
+curl -u elastic:<password> http://localhost:9200/_cluster/health?pretty
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml logs --tail=100 parsedmarc kibana elasticsearch
+```
