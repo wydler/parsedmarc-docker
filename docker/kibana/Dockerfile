@@ -1,5 +1,5 @@
 # Reference image
-FROM docker.elastic.co/kibana/kibana:8.19.26@sha256:3ff057f04ac13fae8eab48d6785b0635b076a064f672b64053252e2b2f42c13e
+FROM docker.elastic.co/kibana/kibana:9.5.9@sha256:2755bc73a4e20452cea22e2c5e94e94bd4c3a629bf7390a30fc29f2a767cab02
 
 # Metadata
 LABEL maintainer="Daniel Wydler"
