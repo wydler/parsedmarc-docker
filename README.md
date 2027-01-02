@@ -84,7 +84,7 @@ docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml pull elas
 docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d elasticsearch
 docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml logs -f elasticsearch
 docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d kibana
-docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d setup parsedmarc
+docker compose -f /opt/containers/parsedmarc-docker/docker-compose.yml up -d
 ```
 
 Afterward, verify the cluster health, Kibana dashboards, new parsedmarc indices and the parsedmarc logs:
