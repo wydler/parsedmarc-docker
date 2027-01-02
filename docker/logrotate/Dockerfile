@@ -1,5 +1,5 @@
 # Reference image
-FROM wydler/logrotate:1.2.10@sha256:2ee446c0ae210df7762b465083fc1e1b5c3a5a6bd6a65793660b10042e2e1e59
+FROM wydler/logrotate:1.2.11@sha256:50da10a193e3cf7fa1da492fe7ee2320da8182bba41e5d0f42f65ad432620c07
 
 # Metadata
 LABEL maintainer="Daniel Wydler"
